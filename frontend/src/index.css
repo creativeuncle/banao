@@ -69,11 +69,17 @@ a {
   margin-bottom: 0.35rem;
 }
 
-.form-field input {
+.form-field input,
+.form-field select {
   padding: 0.5rem 0.65rem;
   border: 1px solid #d3d3d8;
   border-radius: 6px;
   font-size: 0.95rem;
+}
+
+.form-field input[type="color"] {
+  padding: 0.2rem;
+  height: 38px;
 }
 
 .error-text {
@@ -97,22 +103,118 @@ a {
   text-align: center;
 }
 
-.editor-layout {
+.studio {
   display: flex;
+  flex-direction: column;
   height: calc(100vh - 57px);
 }
 
-.editor-sidebar {
-  width: 220px;
-  background: #fff;
-  border-right: 1px solid #e2e2e5;
-  padding: 1rem;
+.studio-topbar {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.25rem;
+  background: #fff;
+  border-bottom: 1px solid #e2e2e5;
+}
+
+.studio-title {
+  font-weight: 600;
+}
+
+.studio-topbar-actions {
+  display: flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
-.editor-canvas-area {
+.icon-btn {
+  border: 1px solid #d3d3d8;
+  background: #fff;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.studio-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.studio-rail {
+  width: 76px;
+  background: #fff;
+  border-right: 1px solid #e2e2e5;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0.5rem 0;
+}
+
+.rail-btn {
+  border: none;
+  background: transparent;
+  padding: 0.6rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  color: #555;
+  cursor: pointer;
+}
+
+.rail-btn.active {
+  color: #6c4cff;
+  background: #f2effe;
+}
+
+.rail-icon {
+  font-size: 1.1rem;
+}
+
+.studio-panel {
+  width: 240px;
+  background: #fff;
+  border-right: 1px solid #e2e2e5;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.panel-section h4 {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #888;
+}
+
+.shape-grid {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.shape-swatch {
+  border: 1px solid #e2e2e5;
+  background: #fafafa;
+  border-radius: 6px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.studio-canvas-area {
   flex: 1;
   display: flex;
   align-items: center;
@@ -121,7 +223,36 @@ a {
   overflow: auto;
 }
 
-.editor-canvas-area .stage-wrapper {
+.studio-canvas-area .stage-wrapper {
   background: #fff;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.studio-canvas-area canvas {
+  display: block;
+  touch-action: none;
+}
+
+.text-edit-overlay {
+  position: absolute;
+  border: 1px dashed #6c4cff;
+  outline: none;
+  resize: none;
+  padding: 0;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.9);
+  line-height: 1.25;
+}
+
+.studio-properties {
+  width: 240px;
+  background: #fff;
+  border-left: 1px solid #e2e2e5;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.properties-empty {
+  color: #888;
+  font-size: 0.85rem;
 }

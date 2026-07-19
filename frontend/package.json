@@ -10,12 +10,9 @@
   },
   "dependencies": {
     "axios": "^1.7.7",
-    "konva": "^9.3.15",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-konva": "^18.2.10",
-    "react-router-dom": "^6.26.2",
-    "use-image": "^1.1.1"
+    "react-router-dom": "^6.26.2"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.2",
